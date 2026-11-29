@@ -5,6 +5,15 @@
 (function () {
   'use strict';
 
+  // Раздел «Новый год» — сезонный: 1 ноября — 31 января.
+  // Флаг читает menu.js (вкладка раздела), здесь же прячем кнопку в шапке вне сезона.
+  var _m = new Date().getMonth();
+  var nyActive = (_m === 0) || (_m >= 10);
+  window.NY_MENU_ACTIVE = nyActive;
+  if (!nyActive) {
+    document.querySelectorAll('.ny-btn').forEach(function (b) { b.hidden = true; });
+  }
+
   var D = window.SITE_DATA;
   var cfg = D.config;
   var dishById = {};

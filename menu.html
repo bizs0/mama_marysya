@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Меню — Мама Маруся | Фуршетные блюда и полуфабрикаты в Мозыре</title>
-  <meta name="description" content="Меню фуршетного мастера Марины: канапе, тарталетки, брускетты, профитроли, салаты, горячее, сладкое, детское меню и домашние полуфабрикаты. Цены указаны, заказ через корзину в Telegram.">
+  <title>Меню — Мама Маруся | Фуршетные блюда, полуфабрикаты и новогоднее меню в Мозыре</title>
+  <meta name="description" content="Меню фуршетного мастера Марины: канапе, тарталетки, брускетты, салаты, горячее, сладкое, домашние полуфабрикаты и новогоднее меню к празднику. Цены указаны, заказ через корзину в Telegram.">
   <meta property="og:title" content="Меню — Мама Маруся">
-  <meta property="og:description" content="Фуршетное меню и домашние полуфабрикаты с ценами. Соберите заказ в корзине и отправьте в Telegram.">
+  <meta property="og:description" content="Фуршетное меню, домашние полуфабрикаты и новогодние наборы с ценами. Соберите заказ в корзине и отправьте в Telegram.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
 
@@ -19,6 +19,11 @@
       <a class="logo" href="index.html">
         <span class="logo-mark">М</span>
         <span>Мама Маруся<small>фуршеты · полуфабрикаты</small></span>
+      </a>
+      <a class="ny-btn" href="#ny" aria-label="Новогоднее меню">
+        <svg class="ic"><use href="assets/icons.svg#i-snowflake"/></svg>
+        <span class="ny-full">Новогоднее меню</span>
+        <span class="ny-short">Новый год</span>
       </a>
       <nav class="nav">
         <a href="menu.html" style="color: var(--ink)">Меню</a>
@@ -46,6 +51,67 @@
         <div class="tabs" id="groupTabs"></div>
       </div>
     </section>
+
+    <!-- новогодний блок-визитка: виден только на вкладке «Новый год» в сезон -->
+    <section class="ny-hero" id="nyHero" hidden>
+      <div class="container ny-grid">
+        <div class="ny-text">
+          <p class="ny-sub" id="nySub"></p>
+          <ol class="ny-steps">
+            <li>Добавьте блюда в корзину</li>
+            <li>Оформите заказ в Telegram</li>
+            <li>Забираете самовывозом 31 декабря · предоплата 30%</li>
+          </ol>
+          <button class="ny-alt" id="nyAltContact" type="button">
+            <svg class="ic"><use href="assets/icons.svg#i-message-circle"/></svg>
+            Или просто напишите
+          </button>
+          <div class="ny-actions">
+            <a class="btn btn-primary" id="nyCta" href="#menuRoot">
+              Смотреть меню и цены
+              <svg class="ic ic-sm"><use href="assets/icons.svg#i-chevron-down"/></svg>
+            </a>
+            <button class="btn btn-ghost" id="nyBridge" type="button">
+              <svg class="ic ic-sm"><use href="assets/icons.svg#i-message-circle"/></svg>
+              Позвонить или написать
+            </button>
+          </div>
+        </div>
+        <div class="ny-cover">
+          <img class="ny-cover-img on" src="photos/ny-04-kuritsa-farshirovannaya-blinami.jpg"
+               alt="Курица, фаршированная блинами — новогоднее меню"
+               loading="eager" decoding="async" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+
+    <!-- мини-бридж: контакты для связи (позвонить / написать) -->
+    <dialog class="ny-contacts" id="nyContacts">
+      <div class="ny-contacts-head">
+        <h3>Позвонить или написать</h3>
+        <button class="icon-btn" id="nyContactsClose" type="button" aria-label="Закрыть">
+          <svg class="ic"><use href="assets/icons.svg#i-x"/></svg>
+        </button>
+      </div>
+      <p class="ny-contacts-note">Ответим на вопросы по меню, ценам и датам.</p>
+      <div class="ny-contacts-list">
+        <a class="ny-contact-row" href="tel:+375297386139">
+          <span class="ny-contact-ic"><svg class="ic"><use href="assets/icons.svg#i-phone"/></svg></span>
+          <span class="ny-contact-body"><b>Позвонить</b><small>+375 29 738-61-39</small></span>
+          <svg class="ic ny-contact-go"><use href="assets/icons.svg#i-chevron-right"/></svg>
+        </a>
+        <a class="ny-contact-row" href="https://t.me/Mari_Makarevich" target="_blank" rel="noopener">
+          <span class="ny-contact-ic"><svg class="ic"><use href="assets/icons.svg#i-send"/></svg></span>
+          <span class="ny-contact-body"><b>Telegram</b><small>@Mari_Makarevich</small></span>
+          <svg class="ic ny-contact-go"><use href="assets/icons.svg#i-chevron-right"/></svg>
+        </a>
+        <a class="ny-contact-row" href="https://www.instagram.com/mama_marysya_" target="_blank" rel="noopener">
+          <span class="ny-contact-ic"><svg class="ic"><use href="assets/icons.svg#i-instagram"/></svg></span>
+          <span class="ny-contact-body"><b>Instagram</b><small>mama_marysya_</small></span>
+          <svg class="ic ny-contact-go"><use href="assets/icons.svg#i-chevron-right"/></svg>
+        </a>
+      </div>
+    </dialog>
 
     <div class="menu-toolbar">
       <div class="container menu-toolbar-in">
@@ -77,12 +143,14 @@
           <a class="icon-btn" href="https://www.instagram.com/mama_marysya_" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="assets/icons.svg#i-instagram"/></svg></a>
         </div>
       </div>
-      <div class="footer-bottom">© <span id="year"></span> Мама Маруся · Сделано с любовью к вкусной еде</div>
+      <div class="footer-bottom">© <span id="year"></span> Мама Маруся · Сделано с любовью к вкусной еде
+        <div class="footer-legal">Макаревич Марина Сергеевна · номер НПД ЕА9512183</div>
+      </div>
     </div>
   </footer>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/main.js"></script>
-  <script src="js/menu.js?v=4"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/menu.js?v=10"></script>
 </body>
 </html>

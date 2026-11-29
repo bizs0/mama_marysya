@@ -27,6 +27,10 @@ window.SITE_DATA = {
     {
       "id": "pf",
       "name": "Полуфабрикаты"
+    },
+    {
+      "id": "ny",
+      "name": "Новый год"
     }
   ],
   "categories": [
@@ -143,6 +147,18 @@ window.SITE_DATA = {
       "name": "Выпечка",
       "group": "pf",
       "count": 1
+    },
+    {
+      "id": "cat-ny-menu",
+      "name": "Новогоднее меню",
+      "group": "ny",
+      "count": 11
+    },
+    {
+      "id": "cat-ny-pf",
+      "name": "Новогодние полуфабрикаты",
+      "group": "ny",
+      "count": 7
     }
   ],
   "dishes": [
@@ -961,8 +977,8 @@ window.SITE_DATA = {
       "categoryId": "cat-boksy",
       "name": "Бокс №1",
       "ingredients": "12 канапе на слоеном тесте с говядиной\n10 канапе с огурцом и форелью\n10 профитролей с куриным мусом с хрустящими луком",
-      "weight": "",
-      "price": 110,
+      "weight": "1.5 кг",
+      "price": 55,
       "image": "photos/019d2f635d1a73d6a65069710b914d59.jpg"
     },
     {
@@ -970,108 +986,9 @@ window.SITE_DATA = {
       "categoryId": "cat-boksy",
       "name": "Бокс №2",
       "ingredients": "•10 рулетиков из ветчины\n•10 рулетиков из баклажан\n•Шпинатный рулет",
-      "weight": "",
-      "price": 125,
+      "weight": "500 г",
+      "price": 35,
       "image": "photos/019de1a25a2778559653d29e7d95b54d.jpg"
-    },
-        {
-      "id": 921,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №3",
-      "ingredients": "•профитроли с муссом цыпленка 10 шт\n•12 канапе на слоеном тесте с креветкой , 10шт\n•мини тарталетки с красной рыбой 8 шт\n•мини тарталетки с икрой (имитация) 8 шт",
-      "weight": "",
-      "price": 110,
-      "image": "photos/box3.avif"
-    },
-        {
-      "id": 922,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №4",
-      "ingredients": "• куриные шашлычки с болгарским перцем 10 шт\n• кростини Цезарь 6 шт\n• кростини с прошуто и вялеными томатами 6 шт\n• канапе черри/салями/мойарелла 10 шт\n• канапе чиз Болл с салями 8 шт",
-      "weight": "",
-      "price": 150,
-      "image": "photos/box4.avif"
-    },
-        {
-      "id": 923,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №5",
-      "ingredients": "• Профитроли с муссом из цыпленка, 10 шт\n• Кростини Цезарь, 10 шт\n• Сырный рулет , 20 кус",
-      "weight": "",
-      "price": 120,
-      "image": "photos/box5.avif"
-    },
-        {
-      "id": 924,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №6",
-      "ingredients": "• Профитроли с Дор Блю и грушей, 10 шт\n• Кросьини с прошутто и гранатовым соусом, 10 шт\n• Шпинатные канапе, 12 шт",
-      "weight": "",
-      "price": 150,
-      "image": "photos/box6.avif"
-    },
-        {
-      "id": 925,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №7",
-      "ingredients": "• сырный рулет, 20 кус\n• рулетики из баклажан с черри, 10 шт\n• рулетики из баклажан в ореховой панировке, 10 шт\n",
-      "weight": "",
-      "price": 137,
-      "image": "photos/box7.avif"
-    },
-        {
-      "id": 926,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №8 «Под бокальчик»",
-      "ingredients": "• кростини с ветчиной, 6 шт\n• рулетики из лаваша с форелью, 8 шт\n• канапе ветчина/виноград/салат, 10 шт\n• креветки темпура, 12 шт\n• сырно-фруктовая нарезка (камамбер, Чеддер, сыр с голубой плесенью, виноград, орехи, мед, сезонные ягоды)",
-      "weight": "",
-      "price": 195,
-      "image": "photos/box8.avif"
-    },
-        {
-      "id": 927,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №9",
-      "ingredients": "• мини-тарталетки с красной рыбой, 10 шт\n• мини-тарталетки с икрой, 10 шт\n• мини-тарталетки с креветкой, 10 шт\n• мини-тарталетки с салями, 10 шт\n• блинчики с Жульеном, 10 шт",
-      "weight": "",
-      "price": 135,
-      "image": "photos/box9.avif"
-    },
-        {
-      "id": 928,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №10",
-      "ingredients": "• Канапе карбонад/сыр/черри, 10 шт\n• Канапе сырный шарик/салями, 10 шт\n• Канапе с огурецом и форелью, 10 шт\n• Блинчики с красной рыбой, 21 кус",
-      "weight": "",
-      "price": 125,
-      "image": "photos/box10.avif"
-    },
-        {
-      "id": 929,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №11",
-      "ingredients": "• Рулет сырный с грибами и мясом, 14 кус\n• Крылышки в соусе , 13 шт\n• Картофельные лодочки, 12 шт",
-      "weight": "",
-      "price": 155,
-      "image": "photos/box11.avif"
-    },
-        {
-      "id": 9210,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №12",
-      "ingredients": "• Мясо по-французски, 12 шт\n• Филе в беконе, 10 шт\n• Грибы фаршированные, 15 шт\n• Картофельные дольки в беконе, 30 шт",
-      "weight": "",
-      "price": 240,
-      "image": "photos/box12.avif"
-    },
-            {
-      "id": 9210,
-      "categoryId": "cat-boksy",
-      "name": "Бокс №13",
-      "ingredients": "• рулетики из баклажан 2 порции\n• кростини с форелью, 6 шт\n• кростини с креветкой, 6 шт",
-      "weight": "",
-      "price": 125,
-      "image": "photos/box13.avif"
     },
     {
       "id": 93,
@@ -1918,6 +1835,168 @@ window.SITE_DATA = {
       "weight": "12 шт",
       "price": 34,
       "image": "photos/019677cfbd73790e9f718800c0219d7c.jpg"
+    },
+    {
+      "id": 187,
+      "categoryId": "cat-ny-menu",
+      "name": "Печеночный торт",
+      "ingredients": "печень куриная, яйцо, молоко, мука, лук репчатый, морковь, перец сладкий, шампиньоны, сыр творожный, орех грецкий",
+      "weight": "1500 гр",
+      "price": 85,
+      "image": "photos/ny-01-pechenochnyy-tort.jpg"
+    },
+    {
+      "id": 188,
+      "categoryId": "cat-ny-menu",
+      "name": "Печеночно-куриный торт",
+      "ingredients": "печень куриная, молоко, яйцо, мука, лук репчатый, морковь, масло растительное, куриное филе, сливки, творожный сыр, соль, специи, желатин",
+      "weight": "1000 гр",
+      "price": 60,
+      "image": "photos/ny-02-pechenochno-kurinyy-tort.jpg"
+    },
+    {
+      "id": 189,
+      "categoryId": "cat-ny-menu",
+      "name": "Шпинатный торт с муссом из форели",
+      "ingredients": "шпинат, молоко, масло сливочное, сыр, яйцо, сыр творожный, желатин, томатный сок, соль, специи",
+      "weight": "1000 гр",
+      "price": 70,
+      "image": "photos/ny-03-shpinatnyy-tort-s-mussom-iz-foreli.jpg"
+    },
+    {
+      "id": 190,
+      "categoryId": "cat-ny-menu",
+      "name": "Курица фаршированная блинами",
+      "ingredients": "курица тушка, блины п/ф, яйцо, молоко, шампиньоны, лук репчатый, соль, сахар, специи, огурец свежий, перец свежий",
+      "weight": "1500 гр",
+      "price": 80,
+      "image": "photos/ny-04-kuritsa-farshirovannaya-blinami.jpg"
+    },
+    {
+      "id": 191,
+      "categoryId": "cat-ny-menu",
+      "name": "Рулет «Чикен пай»",
+      "ingredients": "филе куриное, филе бедра, шампиньоны, лук, морковь, масло подсолнечное, вяленые томаты, сливки 33%, яйцо, блины п/ф, сыр творожный, горчица, майонез",
+      "weight": "1500 гр",
+      "price": 100,
+      "image": "photos/ny-05-rulet-chiken-pay.jpg"
+    },
+    {
+      "id": 192,
+      "categoryId": "cat-ny-menu",
+      "name": "Бокс кростини «Вау», 30 шт",
+      "ingredients": "• кростини с креветкой, 6 шт\n\n• кростини с рваной курицей, 6 шт\n\n• кростини с грушей и сыром ДорБлю, 6 шт\n\n• кростини с колбасками и французской горчицей, 6 шт\n\n• кростини с форелью, 6 шт",
+      "weight": "",
+      "price": 140,
+      "image": "photos/ny-06-boks-krostini-vau-30-sht.jpg"
+    },
+    {
+      "id": 193,
+      "categoryId": "cat-ny-menu",
+      "name": "Салат «Оливье»",
+      "ingredients": "ветчина, картофель, морковь, яйца, огурец соленый, горошек маринованный, творожный сыр, соль",
+      "weight": "1600 гр",
+      "price": 60,
+      "image": "photos/ny-07-salat-olive.jpg"
+    },
+    {
+      "id": 194,
+      "categoryId": "cat-ny-menu",
+      "name": "Сельдь под шубой",
+      "ingredients": "",
+      "weight": "1600 гр",
+      "price": 60,
+      "image": "photos/ny-08-seld-pod-shuboy.jpg"
+    },
+    {
+      "id": 195,
+      "categoryId": "cat-ny-menu",
+      "name": "Салатный бокс",
+      "ingredients": "Оливье, 800 гр\nСельдь под шубой, 800 гр\nС курицей и грибами, 800 гр\nГрибная поляна, 800 гр",
+      "weight": "3200 гр",
+      "price": 140,
+      "image": "photos/ny-09-salatnyy-boks.jpg"
+    },
+    {
+      "id": 196,
+      "categoryId": "cat-ny-menu",
+      "name": "Бокс «Запеченый»",
+      "ingredients": "• рулетики из филе птицы с сыром и шпинатом в беконе, 10 шт\n\n•мини шашлычки, 11 шт\n\n•мясо по-французски, 12 шт",
+      "weight": "",
+      "price": 180,
+      "image": "photos/ny-10-boks-zapechenyy.jpg"
+    },
+    {
+      "id": 197,
+      "categoryId": "cat-ny-menu",
+      "name": "Набор мини-тартолеток «На всех хватит», 64 шт",
+      "ingredients": "• тарталетки с творожным сыром и форелью, 8 штук\n\n• тарталетки с икрой, 8 штук\n\n• тарталетки с креветкой, 8 штук\n\n• тарталетки с салями и творожным сыром, 8 штук\n\n• тарталетки с вялеными томатами, 8 штук\n\n• тарталетки с сыром Дор Блю и орешками, 8 шт\n\n• тарталетки с вяленой свининой, 8 шт\n\n• тарталетки с крабовым мясом, 8 штук",
+      "weight": "1000 гр",
+      "price": 140,
+      "image": "photos/ny-11-nabor-mini-tartoletok-na-vseh-hvatit-64-sht.jpg"
+    },
+    {
+      "id": 198,
+      "categoryId": "cat-ny-pf",
+      "name": "Мясной рулет (полуфабрикат)",
+      "ingredients": "свинина, лук репчатый, грибы, шпинат, сыр, соль, специи",
+      "weight": "1300 гр",
+      "price": 115,
+      "image": "photos/ny-12-myasnoy-rulet-polufabrikat.jpg"
+    },
+    {
+      "id": 199,
+      "categoryId": "cat-ny-pf",
+      "name": "Куриное филе под сырной шапочкой (полуфабрикат)",
+      "ingredients": "филе, сыр, яйцо, соль, специи",
+      "weight": "1000 гр",
+      "price": 48,
+      "image": "photos/ny-13-kurinoe-file-pod-syrnoy-shapochkoy-polufabrikat.jpg"
+    },
+    {
+      "id": 200,
+      "categoryId": "cat-ny-pf",
+      "name": "Свинина с начинкой и сырной шапочкой (полуфабрикат)",
+      "ingredients": "свинина, сыр, перец болгарский, лук репчатый, майонез, соль, специи, чернослив",
+      "weight": "1000 гр",
+      "price": 56,
+      "image": "photos/ny-14-svinina-s-nachinkoy-i-syrnoy-shapochkoy-polufabr.jpg"
+    },
+    {
+      "id": 201,
+      "categoryId": "cat-ny-pf",
+      "name": "Куриная голень в беконе (полуфабрикат)",
+      "ingredients": "куриная голень, бекон, сыр, зелень, майонез, чеснок, соль, специи",
+      "weight": "1200 гр",
+      "price": 56,
+      "image": "photos/ny-15-kurinaya-golen-v-bekone-polufabrikat.jpg"
+    },
+    {
+      "id": 202,
+      "categoryId": "cat-ny-pf",
+      "name": "Мясо по-французски (полуфабрикат)",
+      "ingredients": "свинина, лук репчатый, грибы, помидор, сыр, соль, специи",
+      "weight": "1000 гр",
+      "price": 54,
+      "image": "photos/ny-16-myaso-po-frantsuzski-polufabrikat.jpg"
+    },
+    {
+      "id": 203,
+      "categoryId": "cat-ny-pf",
+      "name": "Филе куриное под ананасом (полуфабрикат)",
+      "ingredients": "филе куриное, ананас, майонез, сыр, соль, специи",
+      "weight": "1100 гр",
+      "price": 48,
+      "image": "photos/ny-17-file-kurinoe-pod-ananasom-polufabrikat.jpg"
+    },
+    {
+      "id": 204,
+      "categoryId": "cat-ny-pf",
+      "name": "Свинина с баклажанами и помидором (полуфабрикат)",
+      "ingredients": "свинина, баклажаны, помидор, сыр, соль, специи",
+      "weight": "1100 гр",
+      "price": 56,
+      "image": "photos/ny-18-svinina-s-baklazhanami-i-pomidorom-polufabrikat.jpg"
     }
   ],
   "reviews": [

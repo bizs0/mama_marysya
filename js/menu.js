@@ -3,8 +3,19 @@
   'use strict';
   var D = window.SITE_DATA;
 
+  // «Новый год» — сезонный раздел (1 ноября — 31 января): флаг ставит main.js.
+  // Вне сезона вкладка не показывается, а из поиска блюда раздела убираются.
+  function nyOn() { return window.NY_MENU_ACTIVE !== false; }
+  function visibleGroups() {
+    return nyOn() ? D.groups : D.groups.filter(function (g) { return g.id !== 'ny'; });
+  }
+  function groupOk(id) {
+    return visibleGroups().some(function (g) { return g.id === id; });
+  }
+
+  var _hash = location.hash.replace(/^#/, '');
   var state = {
-    group: location.hash === '#pf' ? 'pf' : 'furshet',
+    group: groupOk(_hash) ? _hash : 'furshet',
     cat: 'all',
     q: ''
   };
@@ -14,6 +25,9 @@
   var root = document.getElementById('menuRoot');
   var searchInput = document.getElementById('menuSearch');
   var searchClear = document.getElementById('searchClear');
+  var nyHeroBox = document.getElementById('nyHero');
+  var nySubBox = document.getElementById('nySub');
+  var heroTitle = document.querySelector('.menu-hero h1');
 
   function icon(name, cls) {
     return '<svg class="' + (cls || 'ic') + '" aria-hidden="true"><use href="assets/icons.svg#i-' + name + '"/></svg>';
@@ -27,9 +41,11 @@
   };
 
   // ---------- вкладки разделов ----------
+  var GROUP_ICONS = { 'furshet': 'chef-hat', 'pf': 'cooking-pot', 'ny': 'snowflake' };
+
   function renderTabs() {
-    tabsBox.innerHTML = D.groups.map(function (g) {
-      var ic = g.id === 'furshet' ? 'chef-hat' : 'cooking-pot';
+    tabsBox.innerHTML = visibleGroups().map(function (g) {
+      var ic = GROUP_ICONS[g.id] || 'chef-hat';
       var count = D.dishes.filter(function (d) { return catById(d.categoryId).group === g.id; }).length;
       return '<button class="tab' + (state.group === g.id && !state.q ? ' on' : '') + '" data-group="' + g.id + '">' +
         icon(ic) + esc(g.name) + ' · ' + count + '</button>';
@@ -87,8 +103,104 @@
     '</article>';
   }
 
+  // ---------- визитка раздела «Новый год» ----------
+  function nyDishes() {
+    return D.dishes.filter(function (d) { return catById(d.categoryId).group === 'ny'; });
+  }
+  function pluralPos(n) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return 'позиция';
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'позиции';
+    return 'позиций';
+  }
+  function renderNyHero() {
+    var all = nyDishes();
+    if (!all.length) { nyHeroBox.hidden = true; return; }
+    var min = Math.min.apply(null, all.map(function (d) { return d.price; }));
+    nySubBox.textContent = 'Соберём новогодний стол: ' + all.length + ' ' +
+      pluralPos(all.length) + ' — готовые блюда, наборы и полуфабрикаты. От ' +
+      fmtPrice(min) + ' руб.';
+    startNyCover(all);
+  }
+
+  // обложка визитки: кроссфейд блюд каждые 3 секунды.
+  // Фото и названия — только из DATA; при prefers-reduced-motion не вращаем.
+  function startNyCover(all) {
+    var wrap = nyHeroBox.querySelector('.ny-cover');
+    if (!wrap || wrap.dataset.rotator) return;
+    var dishes = all.filter(function (d) { return d.image; });
+    if (dishes.length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    wrap.dataset.rotator = '1';
+
+    var layers = [wrap.querySelector('img')];
+    var active = 0;
+    var initial = layers[0] ? layers[0].getAttribute('src') : '';
+    var cur = 0;
+    for (var i = 0; i < dishes.length; i++) {
+      if (dishes[i].image === initial) { cur = i; break; }
+    }
+    var show = document.createElement('img');
+    show.className = 'ny-cover-img';
+    show.decoding = 'async';
+    wrap.appendChild(show);
+    layers.push(show);
+
+    var tick = function () {
+      // не тратим трафик, когда блок не виден или вкладка в фоне
+      if (nyHeroBox.hidden || document.hidden) return;
+      cur = (cur + 1) % dishes.length;
+      var d = dishes[cur];
+      var img = layers[1 - active];
+      img.onload = function () {
+        img.alt = d.name + ' — новогоднее меню';
+        img.classList.add('on');
+        layers[active].classList.remove('on');
+        active = 1 - active;
+      };
+      img.onerror = function () { tick(); };
+      img.src = d.image;
+    };
+    setInterval(tick, 3000);
+  }
+
+  // «Смотреть меню и цены» — плавный скролл к списку (с учётом шапки и панели)
+  document.getElementById('nyCta').addEventListener('click', function (e) {
+    e.preventDefault();
+    var list = document.getElementById('menuRoot');
+    window.scrollTo({
+      top: list.getBoundingClientRect().top + window.scrollY - 130,
+      behavior: 'smooth'
+    });
+  });
+
+  // мини-бридж: попап «позвонить или написать» (кнопка и опция под пунктами)
+  var nyContacts = document.getElementById('nyContacts');
+  if (nyContacts) {
+    document.getElementById('nyBridge').addEventListener('click', function () {
+      nyContacts.showModal();
+    });
+    document.getElementById('nyAltContact').addEventListener('click', function () {
+      nyContacts.showModal();
+    });
+    document.getElementById('nyContactsClose').addEventListener('click', function () {
+      nyContacts.close();
+    });
+    // клик по подложке тоже закрывает
+    nyContacts.addEventListener('click', function (e) {
+      if (e.target === nyContacts) nyContacts.close();
+    });
+  }
+
   // ---------- секции и рендер ----------
   function render() {
+    // фоновая картинка и визитка — только когда открыт раздел «Новый год»
+    var nyVisible = nyOn() && state.group === 'ny';
+    document.body.classList.toggle('ny-bg', nyVisible);
+    nyHeroBox.hidden = !nyVisible;
+    heroTitle.textContent = nyVisible ? 'Новогоднее меню' : 'Меню';
+    if (nyVisible && !nySubBox.textContent) renderNyHero();
+
     renderTabs();
     renderChips();
 
@@ -100,11 +212,14 @@
       dishes = dishes.filter(function (d) {
         return (d.name + ' ' + (d.ingredients || '')).toLowerCase().indexOf(state.q) !== -1;
       });
+      if (!nyOn()) {
+        dishes = dishes.filter(function (d) { return catById(d.categoryId).group !== 'ny'; });
+      }
       cats = D.categories.filter(function (c) {
         return dishes.some(function (d) { return d.categoryId === c.id; });
       });
       note = dishes.length
-        ? 'Нашлось позиций: ' + dishes.length + ' — по всему меню (оба раздела)'
+        ? 'Нашлось позиций: ' + dishes.length + ' — по всему меню'
         : '';
     } else {
       cats = D.categories.filter(function (c) {
@@ -166,7 +281,7 @@
     state.q = '';
     searchInput.value = '';
     searchClear.classList.remove('on');
-    history.replaceState(null, '', state.group === 'pf' ? '#pf' : '#furshet');
+    history.replaceState(null, '', '#' + state.group);
     render();
     chipsBox.scrollTo({ left: 0, behavior: 'smooth' });
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -198,6 +313,21 @@
     searchInput.focus();
   });
 
+  // кнопка «Новогоднее меню» в шапке меняет хэш без перезагрузки страницы —
+  // поэтому переключаем раздел и сами по hashchange
+  window.addEventListener('hashchange', function () {
+    var g = location.hash.replace(/^#/, '');
+    if (!g || g === state.group || !groupOk(g)) return;
+    state.group = g;
+    state.cat = 'all';
+    state.q = '';
+    searchInput.value = '';
+    searchClear.classList.remove('on');
+    render();
+    chipsBox.scrollTo({ left: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
   // разворачивание состава
   root.addEventListener('click', function (e) {
     var more = e.target.closest('.dish-more');
@@ -211,4 +341,6 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   render();
+  // в несезон по прямой ссылке #ny показываем обычное меню и чистим хэш
+  if (location.hash === '#ny' && !nyOn()) history.replaceState(null, '', '#furshet');
 })();
