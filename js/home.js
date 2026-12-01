@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var D = window.SITE_DATA;
+  // статистика (js/stats.js); если файла нет — события просто никуда не уходят
+  var MM = window.MMStats || { send: function () {} };
 
   // ---------- фото на главной: элемент с заполненным data-photo получает картинку сверху ----------
   document.querySelectorAll('[data-photo]').forEach(function (el) {
@@ -30,6 +32,13 @@
         '<div class="faq-a">' + esc(f.a) + '</div>' +
       '</details>';
     }).join('');
+
+    // какой вопрос раскрыли; событие toggle не всплывает — ловим на контейнере
+    faqBox.addEventListener('toggle', function (e) {
+      if (!e.target.open) return;
+      var i = Array.prototype.indexOf.call(faqBox.children, e.target);
+      if (D.faq[i]) MM.send({ 'вопрос': { 'открыли': D.faq[i].q } });
+    }, true);
   }
 
   // ---------- отзывы ----------
@@ -109,8 +118,8 @@
     }
 
     box.addEventListener('click', function (e) {
-      if (e.target.closest('[data-rev-prev]')) go(-1);
-      if (e.target.closest('[data-rev-next]')) go(1);
+      if (e.target.closest('[data-rev-prev]')) { MM.send({ 'отзывы': { 'листнули': 'назад' } }); go(-1); }
+      if (e.target.closest('[data-rev-next]')) { MM.send({ 'отзывы': { 'листнули': 'вперёд' } }); go(1); }
     });
     // пауза при наведении/касании
     box.addEventListener('mouseenter', function () { clearInterval(timer); });

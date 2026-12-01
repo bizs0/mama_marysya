@@ -16,6 +16,8 @@
 
   var D = window.SITE_DATA;
   var cfg = D.config;
+  // статистика (js/stats.js); если файла нет — события просто никуда не уходят
+  var MM = window.MMStats || { send: function () {}, goal: function () {}, page: function () { return ''; }, placeOf: function () { return ''; } };
   var dishById = {};
   D.dishes.forEach(function (d) { dishById[d.id] = d; });
 
@@ -183,25 +185,58 @@
     renderAll();
   }
 
+  // какое блюдо добавили или убрали — по названию, чтобы отчёт читался без id
+  function trackCart(what, id) {
+    var d = dishById[id];
+    if (!d) return;
+    var ev = {};
+    ev[what] = d.name;
+    MM.send({ 'корзина': ev });
+  }
+
   document.addEventListener('click', function (e) {
     var el;
-    if ((el = e.target.closest('[data-cart-open]'))) { openCart(); return; }
-    if (e.target.closest('[data-cart-close]')) { closeCart(); return; }
-    if ((el = e.target.closest('[data-add]'))) { setQty(+el.dataset.add, 1); return; }
-    if ((el = e.target.closest('[data-inc]'))) { setQty(+el.dataset.inc, cart[+el.dataset.inc] + 1); return; }
-    if ((el = e.target.closest('[data-dec]'))) { setQty(+el.dataset.dec, cart[+el.dataset.dec] - 1); return; }
-    if ((el = e.target.closest('[data-remove]'))) { setQty(+el.dataset.remove, 0); return; }
-    if (e.target.closest('[data-clear-cart]')) {
+    var t = e.target;
+
+    // статистика: контакты и новогодняя кнопка в шапке (на работу страницы не влияют)
+    if ((el = t.closest('.ny-btn'))) MM.send({ 'новый год': { 'кнопка в шапке': MM.page() } });
+    if ((el = t.closest('a[href^="tel:"]'))) {
+      MM.send({ 'связь': { 'телефон': MM.page() + ' / ' + MM.placeOf(el) } });
+    } else if ((el = t.closest('a[href*="t.me/"]'))) {
+      MM.send({ 'связь': { 'telegram': MM.page() + ' / ' + MM.placeOf(el) } });
+    } else if ((el = t.closest('a[href*="instagram.com/"]'))) {
+      MM.send({ 'связь': { 'instagram': MM.page() + ' / ' + MM.placeOf(el) } });
+    }
+
+    if ((el = t.closest('[data-cart-open]'))) { MM.send({ 'корзина': { 'открыли': MM.page() } }); openCart(); return; }
+    if (t.closest('[data-cart-close]')) { closeCart(); return; }
+    if ((el = t.closest('[data-add]'))) { trackCart('добавили', +el.dataset.add); setQty(+el.dataset.add, 1); return; }
+    if ((el = t.closest('[data-inc]'))) { trackCart('добавили', +el.dataset.inc); setQty(+el.dataset.inc, cart[+el.dataset.inc] + 1); return; }
+    if ((el = t.closest('[data-dec]'))) { trackCart('убрали', +el.dataset.dec); setQty(+el.dataset.dec, cart[+el.dataset.dec] - 1); return; }
+    if ((el = t.closest('[data-remove]'))) { trackCart('убрали', +el.dataset.remove); setQty(+el.dataset.remove, 0); return; }
+    if (t.closest('[data-clear-cart]')) {
+      MM.send({ 'корзина': { 'очистили': MM.page() } });
       cart = {}; saveCart(cart); renderAll(); return;
     }
-    if (e.target.closest('[data-order]')) {
+    if (t.closest('[data-order]')) {
+      // заказ — главное действие сайта: цель для конверсии + состав корзины для отчёта
+      MM.goal('ORDER');
+      MM.send({ 'заказ': {
+        'нажали «Заказать»': MM.page(),
+        'сумма': cartSum(),
+        'количество': cartCount(),
+        'состав': Object.keys(cart).map(function (k) { return dishById[k]; })
+          .sort(function (a, b) { return a.id - b.id; })
+          .map(function (d) { return d.name + ' x' + cart[d.id]; }).join(', ')
+      } });
       var url = cfg.telegram + '?text=' + encodeURIComponent(buildOrderText());
       window.open(url, '_blank', 'noopener');
       var fb = document.getElementById('orderFallback');
       if (fb) fb.open = true; // сразу показать запасной вариант с текстом
       return;
     }
-    if (e.target.closest('[data-copy-order]')) {
+    if (t.closest('[data-copy-order]')) {
+      MM.send({ 'заказ': { 'скопировали текст': MM.page() } });
       var ta = document.getElementById('orderText');
       var done = function () {
         var b = e.target.closest('[data-copy-order]');

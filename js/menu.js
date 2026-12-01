@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var D = window.SITE_DATA;
+  // статистика (js/stats.js); если файла нет — события просто никуда не уходят
+  var MM = window.MMStats || { send: function () {} };
 
   // «Новый год» — сезонный раздел (1 ноября — 31 января): флаг ставит main.js.
   // Вне сезона вкладка не показывается, а из поиска блюда раздела убираются.
@@ -54,6 +56,10 @@
 
   function catById(id) {
     return D.categories.find(function (c) { return c.id === id; }) || { group: 'furshet', name: '' };
+  }
+  function groupName(id) {
+    var g = D.groups.filter(function (x) { return x.id === id; })[0];
+    return g ? g.name : id;
   }
 
   // ---------- чипсы категорий ----------
@@ -167,6 +173,7 @@
   // «Смотреть меню и цены» — плавный скролл к списку (с учётом шапки и панели)
   document.getElementById('nyCta').addEventListener('click', function (e) {
     e.preventDefault();
+    MM.send({ 'новый год': { '«Смотреть меню и цены»': 'нажали' } });
     var list = document.getElementById('menuRoot');
     window.scrollTo({
       top: list.getBoundingClientRect().top + window.scrollY - 130,
@@ -178,9 +185,11 @@
   var nyContacts = document.getElementById('nyContacts');
   if (nyContacts) {
     document.getElementById('nyBridge').addEventListener('click', function () {
+      MM.send({ 'новый год': { 'открыли контакты': 'кнопка «Позвонить или написать»' } });
       nyContacts.showModal();
     });
     document.getElementById('nyAltContact').addEventListener('click', function () {
+      MM.send({ 'новый год': { 'открыли контакты': '«Или просто напишите»' } });
       nyContacts.showModal();
     });
     document.getElementById('nyContactsClose').addEventListener('click', function () {
@@ -277,6 +286,7 @@
     var b = e.target.closest('[data-group]');
     if (!b) return;
     state.group = b.dataset.group;
+    MM.send({ 'раздел': { 'открыли': groupName(state.group) } });
     state.cat = 'all';
     state.q = '';
     searchInput.value = '';
@@ -291,6 +301,9 @@
     var b = e.target.closest('[data-cat]');
     if (!b) return;
     state.cat = b.dataset.cat;
+    if (state.cat !== 'all') {
+      MM.send({ 'категория': { 'открыли': groupName(state.group) + ' / ' + catById(state.cat).name } });
+    }
     render();
     centerActiveChip();
     var target = document.getElementById(state.cat);
@@ -300,12 +313,28 @@
     }
   });
 
+  // запрос в статистику отправляем один раз — когда посетитель перестал печатать
+  var searchTimer = null;
+  function trackSearch() {
+    if (!state.q) return;
+    var q = state.q;
+    var found = D.dishes.some(function (d) {
+      return (d.name + ' ' + (d.ingredients || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    var ev = {};
+    ev[found ? 'нашлось' : 'не нашлось'] = q.slice(0, 100);
+    MM.send({ 'поиск': ev });
+  }
+
   searchInput.addEventListener('input', function () {
     state.q = searchInput.value.trim().toLowerCase();
     searchClear.classList.toggle('on', !!searchInput.value);
     render();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(trackSearch, 800);
   });
   searchClear.addEventListener('click', function () {
+    clearTimeout(searchTimer);
     searchInput.value = '';
     state.q = '';
     searchClear.classList.remove('on');
@@ -319,6 +348,7 @@
     var g = location.hash.replace(/^#/, '');
     if (!g || g === state.group || !groupOk(g)) return;
     state.group = g;
+    MM.send({ 'раздел': { 'открыли': groupName(g) } });
     state.cat = 'all';
     state.q = '';
     searchInput.value = '';
@@ -335,6 +365,10 @@
     var ingr = more.parentElement.querySelector('.dish-ingr');
     var open = ingr.classList.toggle('open');
     more.classList.toggle('open', open);
+    if (open) {
+      var dish = more.closest('[data-dish]');
+      MM.send({ 'состав': { 'открыли': dish ? dish.querySelector('.dish-name').textContent : '' } });
+    }
     more.firstChild.textContent = open ? 'Скрыть ' : 'Состав ';
   });
 
