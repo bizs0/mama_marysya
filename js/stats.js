@@ -22,7 +22,11 @@
     /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
 
   if (!local) {
-    // код счётчика Яндекс.Метрики
+    // код счётчика Яндекс.Метрики.
+    // ВАЖНО: без параметра ssr (он приходит в коде из кабинета Метрики, но на
+    // статическом сайте без серверного рендера тег с ним молча не создаёт
+    // счётчик — проверено локальным стендом с настоящим tag.js).
+    // ecommerce/referrer/url тоже опущены: не используются, набор проверен.
     (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
       m[i].l = 1 * new Date();
@@ -30,8 +34,7 @@
       k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
     })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
     ym(COUNTER_ID, 'init', {
-      ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer",
-      referrer: document.referrer, url: location.href,
+      webvisor: true, clickmap: true,
       accurateTrackBounce: true, trackLinks: true
     });
   }
